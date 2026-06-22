@@ -2885,7 +2885,8 @@ export class LosslessAPI {
         }
 
         const id = input?.id || input;
-        const track = typeof input === 'object' && input.isrc ? input : await this.getTrackMetadata(id);
+        const track =
+            typeof input === 'object' && input.isrc && input.album?.title ? input : await this.getTrackMetadata(id);
         const isVideo = track?.type?.toLowerCase().includes('video');
         const cleanQuality = isCustomFormat(downloadQuality) ? 'LOSSLESS' : downloadQuality;
 
